@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Keep fixed nav from covering anchored sections on hash navigation */
+  :where(section[id]) {
+    scroll-margin-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* Editorial serif rendering — high-contrast display */
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    font-weight: 400;
+  }
+
+  /* Selection reflects the gold detail */
+  ::selection {
+    background: #1a1a19;
+    color: #fbfbfa;
+  }
+
+  /* Focus visibility — accessible, restrained */
+  :focus-visible {
+    outline: 1.5px solid #1a1a19;
+    outline-offset: 3px;
+  }
+
+  /* Quiet, thin scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #fbfbfa;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d9d7d1;
+    border: 3px solid #fbfbfa;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c6a36a;
+  }
+}
+
+/* ============================================================
+   COMPONENTS / UTILITIES
+   ============================================================ */
+@layer components {
+  /* Eyebrow label — uppercase, tracked, with gold tick */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-eyebrow font-sans font-light uppercase text-muted;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply block h-px w-8 bg-accent;
+  }
+
+  /* Solid black button */
+  .btn-solid {
+    @apply inline-flex items-center justify-center gap-2 bg-button px-8 py-4 text-[0.7rem] font-sans font-light uppercase tracking-widest text-canvas transition-all duration-500 ease-luxe hover:bg-ink;
+  }
+
+  /* Ghost / outline button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border border-ink px-8 py-4 text-[0.7rem] font-sans font-light uppercase tracking-widest text-ink transition-all duration-500 ease-luxe hover:bg-ink hover:text-canvas;
+  }
+
+  /* Nav link — animated underline from left */
+  .nav-link {
+    @apply relative text-[0.72rem] font-sans font-light uppercase tracking-widest text-ink/80 transition-colors duration-300 hover:text-ink;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1.5 left-0 h-px w-0 bg-accent transition-all duration-500 ease-luxe;
+  }
+  .nav-link:hover::after,
+  .nav-link[data-active='true']::after {
+    @apply w-full;
+  }
+
+  /* Thin hairline rule */
+  .hairline {
+    @apply h-px w-full bg-line;
+  }
+}
+
+@layer utilities {
+  /* Hanging quotation mark for editorial pull-quotes */
+  .hang-quote {
+    text-indent: -0.45em;
+  }
+
+  /* Slow image zoom on hover of parent .zoom-parent */
+  .zoom-media {
+    @apply h-full w-full object-cover transition-transform duration-1200 ease-luxe;
+    will-change: transform;
+  }
+  .zoom-parent:hover .zoom-media {
+    transform: scale(1.06);
+  }
+
+  /* Fine grain overlay for large imagery (subtle depth, no shadow) */
+  .img-veil {
+    background: linear-gradient(180deg, rgba(20, 20, 19, 0) 55%, rgba(20, 20, 19, 0.12) 100%);
+  }
+
+  /* Stronger veil for text-over-image (room labels) */
+  .img-veil-strong {
+    background: linear-gradient(180deg, rgba(20, 20, 19, 0) 40%, rgba(20, 20, 19, 0.62) 100%);
+  }
+
+  /* Hide scrollbars on horizontal snap galleries (keeps scroll intact) */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ============================================================
+   MOTION PREFERENCES
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .zoom-parent:hover .zoom-media {
+    transform: none;
+  }
+}
